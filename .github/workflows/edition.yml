@@ -1,0 +1,55 @@
+name: Build and publish Indonesian lessons
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Operation
+        type: choice
+        options: [preview, check, publish, status]
+        default: preview
+  schedule:
+    - cron: '37 10,11 * * *'
+    - cron: '23 13 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: daily-indonesia
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'giraaaaaa/seller-tally-id-studio' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      MODE: ${{ inputs.mode || 'scheduled' }}
+      ENABLED: ${{ vars.PUBLISH_ENABLED }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Prepare standard free Linux runner
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -qy --no-install-recommends python3-pil ffmpeg fonts-dejavu-core
+      - name: Build the daily edition and inspect media
+        run: |
+          set -eu
+          day=$(TZ=Asia/Jakarta date +%F)
+          echo "DAY=$day" >> "$GITHUB_ENV"
+          /usr/bin/python3 lessons.py "$day"
+          /usr/bin/python3 render.py "$day"
+          if [ "$MODE" = preview ]; then
+            for delta in 1 2 3 4 5 6 7 8; do
+              sample=$(TZ=Asia/Jakarta date -d "+$delta day" +%F)
+              /usr/bin/python3 lessons.py "$sample"
+              /usr/bin/python3 render.py "$sample" --preview
+            done
+          fi
+          if [ -f test_studio.py ]; then /usr/bin/python3 -m unittest -v test_studio; fi
+      - name: Connect only to the designated accounts
+        if: env.MODE == 'check' || env.MODE == 'status' || env.MODE == 'publish' || (env.MODE == 'scheduled' && env.ENABLED == 'yes')
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 publish.py

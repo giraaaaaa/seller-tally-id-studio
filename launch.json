@@ -1,0 +1,34 @@
+{
+  "video": {
+    "topic": "Shopee Affiliate",
+    "hook": "Botol 1 liter muat di saku tas?",
+    "intro": "Contoh skrip Shopee Video 20 detik",
+    "steps": [
+      ["0–3 detik", "Buka dengan pertanyaan", "Tunjukkan botol di samping saku tas. Bisa masuk sampai dasar?"],
+      ["3–14 detik", "Rekam tanpa potongan", "Masukkan botol lalu angkat tas. Tunjukkan kalau botolnya miring."],
+      ["14–20 detik", "Sebutkan hasil uji", "Tunjukkan posisi botol dan sebutkan diameter serta varian tas yang diuji."]
+    ],
+    "cta": "Susun skrip gratis",
+    "action": "Buka alamat di bio. Pilih Cara membuat video Shopee Affiliate.",
+    "caption": "Dua botol 1 liter bisa beda diameter. Sebelum bilang muat, rekam saat botol masuk ke saku tas dan tunjukkan posisinya saat tas diangkat. Cocokkan varian yang ditautkan dengan yang kamu uji.\n\nBikin skrip 20 detik untuk produkmu di Seller Tally. Alamatnya ada di bio.\n\n#ShopeeAffiliateIndonesia #ShopeeVideo #IdeKontenAffiliate"
+  },
+  "pin": {
+    "topic": "TikTok Affiliate",
+    "hook": "LIVE 45 menit butuh berapa pesanan?",
+    "intro": "Simulasi dengan 15 menit persiapan",
+    "steps": [
+      ["Waktu kerja", "45 + 15 menit = 1 jam"],
+      ["Target per jam", "Rp24.000"],
+      ["Biaya tambahan", "Rp6.000"],
+      ["Komisi per pesanan valid", "Rp5.000"]
+    ],
+    "result": "6 pesanan valid",
+    "formula": "Rp30.000 ÷ Rp5.000 = 6",
+    "cta": "Hitung target LIVE gratis",
+    "path": "/id/cara-live-di-tiktok/",
+    "campaign": "live45",
+    "title": "Cara Live di TikTok Affiliate — Hitung Target Pesanan untuk 45 Menit",
+    "description": "Berapa pesanan yang perlu masuk saat LIVE? Kalau kamu butuh 15 menit persiapan dan 45 menit siaran, hitung satu jam penuh. Dalam simulasi ini, target Rp24.000 ditambah biaya Rp6.000 perlu 6 pesanan valid dengan komisi Rp5.000 per pesanan. Ubah waktu, biaya dan komisi di kalkulator gratis Seller Tally.",
+    "alt": "Contoh target TikTok LIVE selama 45 menit dengan 15 menit persiapan. Total target Rp30.000 dibagi komisi Rp5.000 menghasilkan 6 pesanan valid."
+  }
+}
