@@ -6,7 +6,7 @@ from publish import ACCOUNTS, discover, gql, call, SITE, ROOT, WIB, VIDEO, LIVE,
 
 FORMATS={VIDEO:'demo',LIVE:'rundown',STREAM:'live',FLOW:'valid'}
 QUERY="""query Stats($input:PostsInput!){
- posts(first:50,input:$input){edges{node{text sentAt metricsUpdatedAt metrics{type value}}}}}"""
+ posts(first:50,input:$input){edges{node{text status dueAt sentAt metricsUpdatedAt metrics{type value}}}}}"""
 
 def match(service,editions,posts):
     rows=[]
@@ -14,7 +14,7 @@ def match(service,editions,posts):
         v=service=='tiktok'
         item=edition['lesson']['video' if v else 'pin']
         copy=item['caption' if v else 'description']
-        found=[p for p in posts if p.get('sentAt') and (p['text'] or '').split()==copy.split()]
+        found=[p for p in posts if p.get('status')=='sent' and (p.get('sentAt') or p.get('dueAt')) and (p['text'] or '').split()==copy.split()]
         if len(found)!=1:
             continue
         post=found[0]
@@ -23,7 +23,7 @@ def match(service,editions,posts):
                and type(x['value']) in (int,float) and x['value']>=0}
         tag=item.get('code','launch') if v else 'id_'+item['campaign']+'_'+edition['day'].replace('-','')
         rows.append(dict(campaign=service+'_'+tag,kind=FORMATS[item['path']],day=edition['day'],
-                         sent=post['sentAt'],updated=post.get('metricsUpdatedAt'),**stats))
+                         sent=post.get('sentAt') or post['dueAt'],updated=post.get('metricsUpdatedAt'),**stats))
     return rows
 
 def collect():
@@ -34,9 +34,11 @@ def collect():
     for service in ACCOUNTS:
         try:
             org,c=channels[service]
-            data=gql(QUERY,input={'organizationId':org,'filter':{'channelIds':[c['id']],
-                'status':['sent'],'startDate':since.strftime('%Y-%m-%dT%H:%M:%SZ')}})
+            data=gql(QUERY,input={'organizationId':org,'filter':{'channelIds':[c['id']]}})
             matched=match(service,editions,[e['node'] for e in data['posts']['edges']])
+            if not matched:
+                print(service,'diagnostic', 'empty' if not data['posts']['edges'] else
+                      'sent available' if any(e['node']['status']=='sent' for e in data['posts']['edges']) else 'no sent status')
             rows.extend(matched)
             has_stats=any('views' in row or 'impressions' in row for row in matched)
             print(service, 'exposure fields available' if has_stats else
