@@ -37,6 +37,11 @@ class Studio(unittest.TestCase):
             self.assertEqual(sorted(p.discover()),expected)
 
     def test_publishing(self):
+        prior=START-timedelta(days=1)
+        self.assertEqual(p.target_day('publish',prior),START)
+        self.assertEqual(p.target_day('scheduled',prior),prior)
+        self.assertEqual(p.target_day('publish',START),START)
+        self.assertEqual(p.schedule(START,self.now-timedelta(hours=18))['dueAt'],'2026-12-21T12:00:00Z')
         t=p.payload(self.t,self.lesson['video'],'a',self.day,self.now)
         self.assertEqual(t['dueAt'],'2026-12-21T12:00:00Z')
         self.assertEqual(t['schedulingType'],'automatic')

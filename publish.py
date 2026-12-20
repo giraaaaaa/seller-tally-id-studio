@@ -210,8 +210,14 @@ def deliver(service,org,c,day,brief,folder,mode,ledger):
     print(service,status)
     if post.get('schedulingType')!='automatic' or status not in ('scheduled','sent','sending'):
         raise ValueError('Check posting status')
-    if datetime.now(WIB).hour>=20 and status!='sent':
+    if datetime.now(WIB)>=datetime.combine(day,datetime.min.time(),tzinfo=WIB)+timedelta(hours=20) and status!='sent':
         raise ValueError('Delivery pending')
+
+def target_day(mode,today):
+    # During launch preparation on the prior evening, never share immediately.
+    if mode in ('check','publish','status') and today==START-timedelta(days=1):
+        return START
+    return today
 
 def main():
     mode=os.environ['MODE']
@@ -221,7 +227,7 @@ def main():
         Edition(START,build(START)).sample()
         print('Stored launch lesson. No social actions.')
         return
-    if mode not in ('check','scheduled','publish','status') or day!=datetime.now(WIB).date():
+    if mode not in ('check','scheduled','publish','status') or day!=target_day(mode,datetime.now(WIB).date()):
         raise SystemExit('Invalid operation')
     if mode in ('publish','scheduled') and (day<START or os.getenv('ENABLED')!='yes'):
         raise SystemExit('Publishing disabled')

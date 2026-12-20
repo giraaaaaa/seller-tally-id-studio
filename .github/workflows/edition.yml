@@ -35,7 +35,7 @@ jobs:
       - name: Build the daily edition and inspect media
         run: |
           set -eu
-          day=$(TZ=Asia/Jakarta date +%F)
+          day=$(/usr/bin/python3 -c 'from publish import *; print(target_day(os.environ["MODE"],datetime.now(WIB).date()))')
           echo "DAY=$day" >> "$GITHUB_ENV"
           /usr/bin/python3 lessons.py "$day"
           /usr/bin/python3 render.py "$day"
