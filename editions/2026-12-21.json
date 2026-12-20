@@ -60,7 +60,7 @@
     }
   },
   "delivery": {
-    "tiktok": "scheduled",
+    "tiktok": "sent",
     "pinterest": "sent"
   }
 }
