@@ -110,20 +110,17 @@ def verify(url):
         if response.status!=200 or b'seller tally' not in response.read(100000).lower():
             raise ValueError('Destination unavailable')
 
-def schedule(day,now,launch=False):
+def schedule(day,now):
     due=datetime.combine(day,datetime.min.time(),tzinfo=WIB)+timedelta(hours=19)
-    if launch and day==START and now.date()==START and now.hour<1:
-        due=(now+timedelta(minutes=2)).replace(microsecond=0)
-        return dict(mode='customScheduled',dueAt=due.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
     if now < due-timedelta(minutes=3):
         return dict(mode='customScheduled', dueAt=due.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
     if now >= due:
         return dict(mode='shareNow')
     raise ValueError('Too close to schedule')
 
-def payload(c,doc,asset,day,now,launch=False):
+def payload(c,doc,asset,day,now):
     base=dict(channelId=c['id'],schedulingType='automatic',aiAssisted=True,
-              needsApproval=False,**schedule(day,now,launch))
+              needsApproval=False,**schedule(day,now))
     if c['service']=='tiktok':
         return dict(**base,text=doc['caption'],assets=[{'video':{'id':asset}}],
                     metadata={'tiktok':dict(isBrandOrganic=True,isBrandedContent=False,isAiGenerated=True)})
@@ -202,7 +199,7 @@ def deliver(service,org,c,day,brief,folder,mode,ledger):
         if isvideo:
             verify(SITE+'/#indonesia')
         asset=upload(folder/('video.mp4' if isvideo else 'pin.png'),org,'video' if isvideo else 'image')
-        data=payload(c,doc,asset,day,datetime.now(WIB),launch=mode=='publish')
+        data=payload(c,doc,asset,day,datetime.now(WIB))
         ledger.mark(service,'submitting')
         mutation=gql(CREATE,input=data)['createPost']
         if not mutation.get('post'):
