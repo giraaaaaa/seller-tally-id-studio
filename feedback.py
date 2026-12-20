@@ -6,7 +6,7 @@ from publish import ACCOUNTS, discover, gql, NoRedirect, SITE, ROOT, VIDEO, LIVE
 
 FORMATS={VIDEO:'demo',LIVE:'rundown',STREAM:'live',FLOW:'valid'}
 QUERY="""query Stats($input:PostsInput!){
- posts(first:50,input:$input){edges{node{text status dueAt sentAt metricsUpdatedAt metrics{type value}}}}}"""
+ posts(first:50,input:$input){edges{node{text status dueAt sentAt externalLink metricsUpdatedAt metrics{type value}}}}}"""
 
 def match(service,editions,posts):
     rows=[]
@@ -23,6 +23,7 @@ def match(service,editions,posts):
                and type(x['value']) in (int,float) and x['value']>=0}
         tag=item.get('code','launch') if v else 'id_'+item['campaign']+'_'+edition['day'].replace('-','')
         rows.append(dict(campaign=service+'_'+tag,kind=FORMATS[item['path']],day=edition['day'],
+                         headline=item.get('hook','')[:140],link=post.get('externalLink') or '',
                          sent=post.get('sentAt') or post['dueAt'],updated=post.get('metricsUpdatedAt'),**stats))
     return rows
 
