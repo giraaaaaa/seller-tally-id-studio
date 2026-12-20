@@ -1,0 +1,24 @@
+name: Daily Indonesian search tools
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 0,6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: daily-search-id
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'giraaaaaa/seller-tally-id-studio' && github.ref == 'refs/heads/main' && github.event.repository.private == false && vars.PUBLISH_ENABLED == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Run daily search edition
+        env:
+          TALLY_METRICS_KEY: ${{ secrets.TALLY_METRICS_KEY }}
+        run: /usr/bin/python3 search_daily.py
