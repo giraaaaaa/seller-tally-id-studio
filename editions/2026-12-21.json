@@ -59,5 +59,7 @@
       "alt": "Contoh target TikTok LIVE selama 45 menit dengan 15 menit persiapan. Total target Rp30.000 dibagi komisi Rp5.000 menghasilkan 6 pesanan valid."
     }
   },
-  "delivery": {}
+  "delivery": {
+    "tiktok": "submitting"
+  }
 }
