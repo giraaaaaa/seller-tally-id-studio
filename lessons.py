@@ -49,7 +49,7 @@ def lesson(topic,path,hook,intro,steps,rows,result,formula,cta,action,body,slug)
                 caption=body+'\n\n'+cta+' di Seller Tally. Alamatnya ada di bio.\n\n'+tags+' #AffiliatePemula',
                 rows=rows,result=result,formula=formula,campaign=slug,
                 title=topic+' — '+hook,description=body+' '+cta+' di Seller Tally.',
-                alt=hook+' '+' · '.join(k+' '+v for k,v in rows)+'. '+result+'. '+formula+'.')
+                alt=hook+' '+' · '.join(k+' '+v for k,v in rows)+'. '+result+'. '+formula.rstrip('.')+'.')
 
 def shopee(n):
     i = n//2

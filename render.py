@@ -78,7 +78,7 @@ def poster():
     block(115,1493,795,64,pin['cta'],43,ink)
     draw.line([(927,1512),(961,1512)],fill=ink,width=6)
     draw.line([(944,1495),(962,1512),(944,1529)],fill=ink,width=6)
-    canvas.save(out/'pin.png')
+    if '--layout' not in sys.argv: canvas.save(out/'pin.png')
     return canvas
 
 def card(i):
@@ -107,6 +107,21 @@ def card(i):
         block(129,990,725,294,video['action'],57,milk,True,42)
         block(75,1433,850,80,'Seller Tally Indonesia',59,accent)
     return canvas
+
+if '--layout' in sys.argv:
+    from lessons import START, build, timedelta
+    for offset in range(365):
+        issue=build(START+timedelta(days=offset))
+        video, pin=issue['video'], issue['pin']
+        try:
+            poster()
+            for frame_id in range(5):
+                card(frame_id)
+        except ValueError:
+            print('Layout failure on day',offset)
+            raise
+    print('365 editions passed text fitting')
+    sys.exit(0)
 
 pinimg=poster()
 cards=[card(i) for i in range(5)]

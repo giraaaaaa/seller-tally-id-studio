@@ -5,7 +5,7 @@ on:
       mode:
         description: Operation
         type: choice
-        options: [preview, check, publish, status]
+        options: [preview, sample, check, publish, status]
         default: preview
   schedule:
     - cron: '37 10,11 * * *'
@@ -46,7 +46,13 @@ jobs:
               /usr/bin/python3 render.py "$sample" --preview
             done
           fi
-          if [ -f test_studio.py ]; then /usr/bin/python3 -m unittest -v test_studio; fi
+          if [ "$MODE" = sample ]; then /usr/bin/python3 render.py "$day" --layout; fi
+          /usr/bin/python3 -m unittest -v test_studio
+      - name: Verify public edition storage without Buffer access
+        if: env.MODE == 'sample'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 publish.py
       - name: Connect only to the designated accounts
         if: env.MODE == 'check' || env.MODE == 'status' || env.MODE == 'publish' || (env.MODE == 'scheduled' && env.ENABLED == 'yes')
         env:
