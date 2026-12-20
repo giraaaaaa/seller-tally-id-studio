@@ -117,7 +117,22 @@ def tiktok(n):
         'Pilih Cara kerja TikTok Affiliate lewat alamat di bio. Masukkan klik dan pesanan.',
         f'Contoh dari {clicks} klik dan {gross} pesanan. Ada {waiting} tertunda dan {void} batal. Komisi simulasi {valid} × {rp(fee)} = {rp(total)} sebelum biaya, setara {rp(score)} per 100 klik.','valid')
 
-def build(day):
+TYPES={'demo':(shopee,0,'D'),'rundown':(shopee,1,'R'),'valid':(tiktok,0,'V'),'live':(tiktok,1,'L')}
+
+def fresh(default,preferred,prior,channel,offset):
+    kind=preferred if preferred in TYPES else default['campaign']
+    factory,parity,_=TYPES[kind]
+    field='caption' if channel=='video' else 'description'
+    def signature(copy):
+        return ' '.join(copy.split('Alamatnya ada di bio.')[0].split())
+    seen={signature(e[channel][field]) for e in prior}
+    for attempt in range(100):
+        candidate=default if attempt==0 and kind==default['campaign'] else factory(2*(offset+attempt)+parity)
+        if signature(candidate[field]) not in seen:
+            return candidate
+    raise ValueError('Refresh the editorial library before publishing')
+
+def build(day,choices=None,prior=()):
     n=(day-START).days
     if n==0:
         d=json.loads((ROOT/'launch.json').read_text())
@@ -129,13 +144,29 @@ def build(day):
     s=shopee(idx+((n%2)*13)*2)
     t=tiktok(idx+((n%2)*7)*2)
     v,p=(s,t) if n%2==0 else (t,s)
-    return {'video':{key:v[key] for key in ('topic','path','hook','intro','steps','cta','action','caption')},
+    choices=choices or {}
+    v=fresh(v,choices.get('tiktok'),prior,'video',n)
+    p=fresh(p,choices.get('pinterest'),prior,'pin',n+31)
+    code=TYPES[v['campaign']][2]+str(n+100)
+    v['action']='Buka alamat di bio. Masukkan kode video di bagian Kreator Indonesia.'
+    v['caption']=v['caption'].replace('Alamatnya ada di bio.', 'Alamatnya ada di bio. Masukkan kode '+code+' di bagian Kreator Indonesia.')
+    return {'video':{'code':code,**{key:v[key] for key in ('topic','path','hook','intro','steps','cta','action','caption')}},
             'pin':{**{key:p[key] for key in ('topic','path','hook','intro','result','formula','cta','campaign','title','description','alt')},'steps':p['rows']}}
+
+def editorial(day,root=ROOT):
+    # Freeze the entire edition before the first write. Retries must use the same words and assets.
+    ledger=root/'editions'/(str(day)+'.json')
+    if ledger.exists():
+        return json.loads(ledger.read_text())['lesson']
+    plan=root/'daily'/'plan.json'
+    choices=json.loads(plan.read_text()) if plan.exists() else {}
+    history=[json.loads(f.read_text())['lesson'] for f in sorted((root/'editions').glob('*.json'))[-60:] if f.stem<str(day)]
+    return build(day,choices,history)
 
 if __name__=='__main__':
     import sys
     day=date.fromisoformat(sys.argv[1]) if len(sys.argv)>1 else datetime.now(WIB).date()
     folder=ROOT/'daily'/day.isoformat()
     folder.mkdir(parents=True,exist_ok=True)
-    (folder/'brief.json').write_text(json.dumps(build(day),ensure_ascii=False,indent=2)+'\n')
+    (folder/'brief.json').write_text(json.dumps(editorial(day),ensure_ascii=False,indent=2)+'\n')
     print(day)

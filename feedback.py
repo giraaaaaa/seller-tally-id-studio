@@ -1,8 +1,7 @@
 """Match only our ledger entries. Never put metrics, response bodies or credentials in CI logs."""
-from datetime import datetime, timedelta, timezone
 import json, os
 from urllib.error import HTTPError
-from publish import ACCOUNTS, discover, gql, call, SITE, ROOT, WIB, VIDEO, LIVE, STREAM, FLOW
+from publish import ACCOUNTS, discover, gql, call, SITE, ROOT, VIDEO, LIVE, STREAM, FLOW
 
 FORMATS={VIDEO:'demo',LIVE:'rundown',STREAM:'live',FLOW:'valid'}
 QUERY="""query Stats($input:PostsInput!){
@@ -27,7 +26,6 @@ def match(service,editions,posts):
     return rows
 
 def collect():
-    since=datetime.now(timezone.utc)-timedelta(days=29)
     editions=[json.loads(p.read_text()) for p in sorted((ROOT/'editions').glob('*.json'))[-31:]]
     rows=[]
     channels=discover()

@@ -30,3 +30,9 @@ Publishing requires the repository Actions secret BUFFER_API_KEY with account:re
 The publisher verifies the approved account and board, uploads media to Buffer, and writes a per-channel claim to editions/ before the create request. Retained public data consists of lesson content and coarse delivery state. An uncertain submission blocks automatic resubmission. Inspect the corresponding post in Buffer before manually resolving any claim. A Buffer sent status does not establish that moderation is complete, or that anyone visited or bought anything.
 
 [Seller Tally](https://seller-tally.frostydill19.chatgpt.site/#indonesia) · [Buffer API](https://developers.buffer.com/guides/posts-and-scheduling.html)
+
+## Feedback
+
+The automation reads Buffer with a separate BUFFER_INSIGHTS_KEY (account:read, posts:read, insights:read) and authenticates to the Seller Tally site with TALLY_METRICS_KEY. Only the site stores the campaign report. No user identifiers, raw financial results or API responses belong in this repository. The site returns only allowed format names. Manual probe checks the read path. Manual check also refreshes the private report and renders the next edition without posting.
+
+Each TikTok tutorial after launch has a short code that opens its specific tool from the Indonesian section of the home page. Pinterest links identify the edition through campaign parameters. Each channel uses its own mix of demos, live rundowns, valid orders and live targets. If feedback is unavailable, the normal calendar continues. A committed edition is immutable across retries. New editions check the last 60 editions for reused copy.

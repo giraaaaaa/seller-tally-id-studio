@@ -105,7 +105,7 @@ def card(i):
         block(75,453,850,391,video['cta'],108,lime,minimum=65)
         rect(75,915,845,417,soft,40)
         block(129,990,725,294,video['action'],57,milk,True,42)
-        block(75,1433,850,80,'Seller Tally Indonesia',59,accent)
+        block(75,1433,850,80,'Kode '+video['code'] if 'code' in video else 'Seller Tally Indonesia',59,accent)
     return canvas
 
 if '--layout' in sys.argv:

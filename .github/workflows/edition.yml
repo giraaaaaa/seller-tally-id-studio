@@ -47,6 +47,11 @@ jobs:
           echo "DAY=$day" >> "$GITHUB_ENV"
           /usr/bin/python3 lessons.py "$day"
           /usr/bin/python3 render.py "$day"
+          if [ "$MODE" = check ]; then
+            next=$(TZ=Asia/Jakarta date -d "+1 day" +%F)
+            /usr/bin/python3 lessons.py "$next"
+            /usr/bin/python3 render.py "$next"
+          fi
           if [ "$MODE" = preview ]; then
             for delta in 1 2 3 4 5 6 7 8; do
               sample=$(TZ=Asia/Jakarta date -d "+$delta day" +%F)

@@ -13,6 +13,42 @@ class Studio(unittest.TestCase):
         self.pin=dict(self.t,id='p',name='DailyLab',service='pinterest',externalLink='https://kr.pinterest.com/dailylabapps/',
                       metadata={'boards':[{'url':p.BOARD+'/', 'serviceId':'board'}]})
 
+    def test_adaptive_content(self):
+        from lessons import editorial
+        import tempfile, json
+        from pathlib import Path
+        history=[self.lesson]
+        for i in range(1,85):
+            brief=build(START+timedelta(days=i),{'tiktok':'demo','pinterest':'valid'},history[-60:])
+            self.assertIn('D'+str(100+i),brief['video']['caption'])
+            self.assertEqual(brief['pin']['campaign'],'valid')
+            self.assertNotIn(brief['pin']['description'],[p['pin']['description'] for p in history[-60:]])
+            history.append(brief)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/'editions').mkdir()
+            (root/'daily').mkdir()
+            day=START+timedelta(days=1)
+            (root/'daily'/'plan.json').write_text(json.dumps({'tiktok':'live','pinterest':'demo'}))
+            first=editorial(day,root)
+            self.assertEqual(first['video']['code'],'L101')
+            (root/'editions'/(str(day)+'.json')).write_text(json.dumps({'lesson':first}))
+            (root/'daily'/'plan.json').write_text('{}')
+            self.assertEqual(editorial(day,root),json.loads(json.dumps(first)))
+
+    def test_report_matches_only_unique_sent_posts(self):
+        from feedback import match
+        edition={'day':str(START),'lesson':self.lesson}
+        sent={'status':'sent','sentAt':'2026-12-21T01:00:00Z','text':self.lesson['pin']['description'],
+              'metrics':[{'type':'impressions','value':34},{'type':'views','value':None}]}
+        self.assertEqual(match('pinterest',[edition],[sent,sent]),[])
+        self.assertEqual(match('pinterest',[edition],[dict(sent,status='scheduled')]),[])
+        row=match('pinterest',[edition],[sent])[0]
+        self.assertEqual(row['campaign'],'pinterest_id_live45_20261221')
+        self.assertEqual(row['impressions'],34)
+        self.assertNotIn('views',row)
+        self.assertNotIn('text',row)
+
     def test_calendar(self):
         seen=set()
         for i in range(365):
