@@ -1,7 +1,8 @@
 """Match only our ledger entries. Never put metrics, response bodies or credentials in CI logs."""
-import json, os
+import json, os, hmac, hashlib, time
+from urllib.request import Request, build_opener
 from urllib.error import HTTPError
-from publish import ACCOUNTS, discover, gql, call, SITE, ROOT, VIDEO, LIVE, STREAM, FLOW
+from publish import ACCOUNTS, discover, gql, NoRedirect, SITE, ROOT, VIDEO, LIVE, STREAM, FLOW
 
 FORMATS={VIDEO:'demo',LIVE:'rundown',STREAM:'live',FLOW:'valid'}
 QUERY="""query Stats($input:PostsInput!){
@@ -58,8 +59,13 @@ def main():
         rows=[]
     if os.getenv('MODE')=='probe': return
     try:
-        response=call(SITE+'/signals/sync',os.getenv('TALLY_METRICS_KEY'),
-                      json.dumps({'posts':rows}).encode())
+        payload=json.dumps({'ts':int(time.time()),'posts':rows},separators=(',',':'))
+        derived=hashlib.sha256(os.environ['TALLY_METRICS_KEY'].encode()).digest()
+        signature=hmac.new(derived,payload.encode(),'sha256').hexdigest()
+        request=Request(SITE+'/signals/sync',json.dumps(dict(payload=payload,signature=signature)).encode(),
+                        headers={'Content-Type':'application/json','User-Agent':'SellerTally/1.0'})
+        with build_opener(NoRedirect).open(request,timeout=45) as r:
+            response=json.load(r)
         if response.get('accepted')!=len(rows): raise ValueError()
         picks=response['picks']
         if not isinstance(picks,dict): raise ValueError()
