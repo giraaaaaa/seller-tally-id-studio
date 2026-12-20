@@ -108,17 +108,20 @@ def verify(url):
         if response.status!=200 or b'seller tally' not in response.read(100000).lower():
             raise ValueError('Destination unavailable')
 
-def schedule(day,now):
+def schedule(day,now,launch=False):
     due=datetime.combine(day,datetime.min.time(),tzinfo=WIB)+timedelta(hours=19)
+    if launch and day==START and now.date()==START and now.hour<1:
+        due=(now+timedelta(minutes=2)).replace(microsecond=0)
+        return dict(mode='customScheduled',dueAt=due.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
     if now < due-timedelta(minutes=3):
         return dict(mode='customScheduled', dueAt=due.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
     if now >= due:
         return dict(mode='shareNow')
     raise ValueError('Too close to schedule')
 
-def payload(c,doc,asset,day,now):
+def payload(c,doc,asset,day,now,launch=False):
     base=dict(channelId=c['id'],schedulingType='automatic',aiAssisted=True,
-              needsApproval=False,**schedule(day,now))
+              needsApproval=False,**schedule(day,now,launch))
     if c['service']=='tiktok':
         return dict(**base,text=doc['caption'],assets=[{'video':{'id':asset}}],
                     metadata={'tiktok':dict(isBrandOrganic=True,isBrandedContent=False,isAiGenerated=True)})
@@ -197,7 +200,7 @@ def deliver(service,org,c,day,brief,folder,mode,ledger):
         if isvideo:
             verify(SITE+'/#indonesia')
         asset=upload(folder/('video.mp4' if isvideo else 'pin.png'),org,'video' if isvideo else 'image')
-        data=payload(c,doc,asset,day,datetime.now(WIB))
+        data=payload(c,doc,asset,day,datetime.now(WIB),launch=mode=='publish')
         ledger.mark(service,'submitting')
         mutation=gql(CREATE,input=data)['createPost']
         if not mutation.get('post'):
@@ -205,9 +208,12 @@ def deliver(service,org,c,day,brief,folder,mode,ledger):
             raise ValueError('Rejected by Buffer')
         post=mutation['post']
     status=post['status']
-    if mode!='status':
+    if mode!='status' or (previous and status=='sent'):
         ledger.mark(service,status)
-    print(service,status)
+    print(service,status,post.get('dueAt') or '')
+    link=post.get('externalLink') or ''
+    if status=='sent' and re.fullmatch(r'https://(?:www\.)?(?:pinterest\.com/pin/\d+|tiktok\.com/@sellertallyid/video/\d+)/?',link):
+        print('Published',link)
     if post.get('schedulingType')!='automatic' or status not in ('scheduled','sent','sending'):
         raise ValueError('Check posting status')
     if datetime.now(WIB)>=datetime.combine(day,datetime.min.time(),tzinfo=WIB)+timedelta(hours=20) and status!='sent':

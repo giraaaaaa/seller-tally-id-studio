@@ -37,6 +37,10 @@ class Studio(unittest.TestCase):
             self.assertEqual(sorted(p.discover()),expected)
 
     def test_publishing(self):
+        launch=datetime(2026,12,21,0,10,tzinfo=WIB)
+        self.assertEqual(p.schedule(START,launch,True)['dueAt'],'2026-12-20T17:12:00Z')
+        self.assertEqual(p.schedule(START,launch)['dueAt'],'2026-12-21T12:00:00Z')
+        self.assertEqual(p.schedule(START+timedelta(days=1),launch+timedelta(days=1),True)['dueAt'],'2026-12-22T12:00:00Z')
         prior=START-timedelta(days=1)
         self.assertEqual(p.target_day('publish',prior),START)
         self.assertEqual(p.target_day('scheduled',prior),prior)
