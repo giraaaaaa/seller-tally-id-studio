@@ -5,7 +5,7 @@ on:
       mode:
         description: Operation
         type: choice
-        options: [preview, sample, check, publish, status]
+        options: [probe, preview, sample, check, publish, status]
         default: preview
   schedule:
     - cron: '37 10,11 * * *'
@@ -28,11 +28,19 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Match public editions to private analytics
+        if: env.MODE == 'probe' || env.MODE == 'check' || env.MODE == 'status' || env.MODE == 'publish' || (env.MODE == 'scheduled' && env.ENABLED == 'yes')
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_INSIGHTS_KEY }}
+          TALLY_METRICS_KEY: ${{ secrets.TALLY_METRICS_KEY }}
+        run: /usr/bin/python3 feedback.py
       - name: Prepare standard free Linux runner
+        if: env.MODE != 'probe'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -qy --no-install-recommends python3-pil ffmpeg fonts-dejavu-core
       - name: Build the daily edition and inspect media
+        if: env.MODE != 'probe'
         run: |
           set -eu
           day=$(/usr/bin/python3 -c 'from publish import *; print(target_day(os.environ["MODE"],datetime.now(WIB).date()))')
