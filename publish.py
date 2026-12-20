@@ -12,6 +12,7 @@ from lessons import ROOT, START, SITE, WIB, VIDEO, LIVE, STREAM, FLOW
 REPO = 'giraaaaaa/seller-tally-id-studio'
 ACCOUNTS = {'tiktok':'sellertallyid','pinterest':'dailylabapps'}
 BOARD = '/dailylabapps/seller-tally-shopee-live-tiktok-affiliate-id'
+BOARD_NAME = 'Seller Tally | Shopee Live & TikTok Affiliate ID'
 ORG = 'query { account { organizations { id } } }'
 CHANNELS = """query Studio($id:OrganizationId!) {
  channels(input:{organizationId:$id}) { id service name externalLink isDisconnected isLocked isQueuePaused
@@ -63,7 +64,8 @@ def discover():
                 continue
             if service=='pinterest':
                 boards=(c.get('metadata') or {}).get('boards') or []
-                matches=[b for b in boards if urlparse(b['url']).path.rstrip('/').lower()==BOARD]
+                matches=[b for b in boards if urlparse(b['url']).path.rstrip('/').lower()==BOARD
+                         or b.get('name')==BOARD_NAME]
                 if len(matches)!=1 or not matches[0]['serviceId']:
                     print('Pinterest account found. Verify the dedicated board URL in Buffer.')
                     continue

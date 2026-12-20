@@ -30,6 +30,12 @@ class Studio(unittest.TestCase):
 
     @patch('publish.gql')
     def test_routing(self,gql):
+        by_name=dict(self.pin,metadata={'boards':[dict(name=p.BOARD_NAME,serviceId='board',url='/board/123/')]})
+        ambiguous=dict(self.pin,metadata={'boards':by_name['metadata']['boards']*2})
+        gql.side_effect=[{'account':{'organizations':[{'id':'o'}]}},{'channels':[by_name]}]
+        self.assertEqual(p.discover()['pinterest'][1]['board'],'board')
+        gql.side_effect=[{'account':{'organizations':[{'id':'o'}]}},{'channels':[ambiguous]}]
+        self.assertEqual(p.discover(),{})
         for channels,expected in [([self.t,self.pin],['pinterest','tiktok']),([self.t,self.t],[]),
                 ([dict(self.pin,metadata={'boards':[]})],[]),([dict(self.t,isDisconnected=True)],[]),
                 ([dict(self.t,externalLink='https://www.tiktok.com/@someone')],[])]:
