@@ -1,0 +1,66 @@
+{
+  "day": "2026-12-22",
+  "lesson": {
+    "video": {
+      "code": "V101",
+      "topic": "TikTok Affiliate",
+      "path": "/id/cara-kerja-tiktok-affiliate/",
+      "hook": "18 order, berapa yang valid?",
+      "intro": "Simulasi komisi sebelum biaya",
+      "steps": [
+        [
+          "Status pesanan",
+          "12 pesanan valid",
+          "Dari 18 pesanan, pisahkan 2 yang tertunda dan 4 yang batal."
+        ],
+        [
+          "Komisi",
+          "Rp120.000",
+          "12 pesanan valid × Rp10.000. Ini simulasi sebelum biaya."
+        ],
+        [
+          "Per 100 klik",
+          "Rp48.000",
+          "Bagi Rp120.000 dengan 250 klik lalu kalikan 100. Gunakan periode yang sama."
+        ]
+      ],
+      "cta": "Bandingkan komisi gratis",
+      "action": "Buka alamat di bio. Masukkan kode video di bagian Kreator Indonesia.",
+      "caption": "Contoh dari 250 klik dan 18 pesanan. Ada 2 tertunda dan 4 batal. Komisi simulasi 12 × Rp10.000 = Rp120.000 sebelum biaya, setara Rp48.000 per 100 klik.\n\nBandingkan komisi gratis di Seller Tally. Alamatnya ada di bio. Masukkan kode V101 di bagian Kreator Indonesia.\n\n#TikTokAffiliateIndonesia #KomisiAffiliate #AffiliatePemula"
+    },
+    "pin": {
+      "topic": "Shopee Affiliate",
+      "path": "/id/cara-membuat-video-shopee-affiliate/",
+      "hook": "Es batu ini mudah dilepas?",
+      "intro": "Contoh naskah Shopee Video 20 detik",
+      "result": "Skrip 20 detik",
+      "formula": "Cek varian sebelum menautkan produk.",
+      "cta": "Susun skrip gratis",
+      "campaign": "demo",
+      "title": "Shopee Affiliate — Es batu ini mudah dilepas?",
+      "description": "Es batu ini mudah dilepas? Dekatkan produk ke kamera dan ajukan satu pertanyaan. Tekan bagian bawah cetakan di atas piring. Rekam dari samping. Hitung es yang keluar utuh lalu sebutkan varian yang kamu uji. Susun skrip gratis di Seller Tally.",
+      "alt": "Es batu ini mudah dilepas? Produk Cetakan es · 0–3 detik Mulai dari pertanyaan · 3–14 detik Rekam pengujian · 14–20 detik Hitung es yang keluar utuh. Skrip 20 detik. Cek varian sebelum menautkan produk.",
+      "steps": [
+        [
+          "Produk",
+          "Cetakan es"
+        ],
+        [
+          "0–3 detik",
+          "Mulai dari pertanyaan"
+        ],
+        [
+          "3–14 detik",
+          "Rekam pengujian"
+        ],
+        [
+          "14–20 detik",
+          "Hitung es yang keluar utuh"
+        ]
+      ]
+    }
+  },
+  "delivery": {
+    "tiktok": "submitting"
+  }
+}
