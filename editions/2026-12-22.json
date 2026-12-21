@@ -61,6 +61,7 @@
     }
   },
   "delivery": {
-    "tiktok": "scheduled"
+    "tiktok": "scheduled",
+    "pinterest": "submitting"
   }
 }
