@@ -1,0 +1,66 @@
+{
+  "day": "2026-12-23",
+  "lesson": {
+    "video": {
+      "code": "R102",
+      "topic": "Shopee Affiliate",
+      "path": "/id/cara-live-di-shopee/",
+      "hook": "2 demo dalam 17 menit?",
+      "intro": "Contoh Shopee Live untuk kotak makan",
+      "steps": [
+        [
+          "Pembukaan",
+          "Sisihkan 2 menit",
+          "Jelaskan hubungan afiliasi. Mulai dengan pertanyaan ini. Kotak makan ini bocor?"
+        ],
+        [
+          "Per demo",
+          "5 menit per varian",
+          "Isi air dan tutup rapat. Balik di atas tisu putih."
+        ],
+        [
+          "Penutup",
+          "4 menit tanya jawab",
+          "Rekam kondisi tisu. Sisakan satu menit untuk merangkum perbedaannya."
+        ]
+      ],
+      "cta": "Susun jadwal gratis",
+      "action": "Buka alamat di bio. Masukkan kode video di bagian Kreator Indonesia.",
+      "caption": "Kotak makan ini bocor? Isi air dan tutup rapat. Balik di atas tisu putih. Untuk membandingkan 2 varian kotak makan, beri waktu 5 menit per demo dan 4 menit untuk pertanyaan. Sisakan 2 menit pembukaan dan 1 menit penutup.\n\nSusun jadwal gratis di Seller Tally. Alamatnya ada di bio. Masukkan kode R102 di bagian Kreator Indonesia.\n\n#ShopeeAffiliateIndonesia #ShopeeLive #AffiliatePemula"
+    },
+    "pin": {
+      "topic": "TikTok Affiliate",
+      "path": "/id/cara-live-di-tiktok/",
+      "hook": "LIVE 30 menit, perlu berapa order?",
+      "intro": "Simulasi target komisi TikTok LIVE",
+      "result": "4 pesanan valid",
+      "formula": "Target komisi Rp15.000 termasuk biaya",
+      "cta": "Hitung target gratis",
+      "campaign": "live",
+      "title": "TikTok Affiliate — LIVE 30 menit, perlu berapa order?",
+      "description": "Simulasi TikTok LIVE 30 menit dengan persiapan 10 menit. Nilai waktu Rp12.000 ditambah biaya Rp3.000. Dengan komisi Rp4.000 per pesanan valid, perlu 4 pesanan untuk mencapai target Rp15.000. Hitung target gratis di Seller Tally.",
+      "alt": "LIVE 30 menit, perlu berapa order? Persiapan 10 menit · Target per jam Rp18.000 · Biaya lain Rp3.000 · Komisi per order Rp4.000. 4 pesanan valid. Target komisi Rp15.000 termasuk biaya.",
+      "steps": [
+        [
+          "Persiapan",
+          "10 menit"
+        ],
+        [
+          "Target per jam",
+          "Rp18.000"
+        ],
+        [
+          "Biaya lain",
+          "Rp3.000"
+        ],
+        [
+          "Komisi per order",
+          "Rp4.000"
+        ]
+      ]
+    }
+  },
+  "delivery": {
+    "tiktok": "submitting"
+  }
+}
