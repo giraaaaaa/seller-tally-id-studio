@@ -1,0 +1,66 @@
+{
+  "day": "2026-12-24",
+  "lesson": {
+    "video": {
+      "code": "L103",
+      "topic": "TikTok Affiliate",
+      "path": "/id/cara-live-di-tiktok/",
+      "hook": "LIVE 30 menit, perlu berapa order?",
+      "intro": "Simulasi target komisi TikTok LIVE",
+      "steps": [
+        [
+          "Waktu kerja",
+          "55 menit",
+          "Siaran 30 menit ditambah persiapan 25 menit. Target per jam Rp24.000."
+        ],
+        [
+          "Target komisi",
+          "Rp32.000",
+          "Nilai waktu Rp22.000 ditambah biaya Rp10.000."
+        ],
+        [
+          "Pesanan valid",
+          "3 pesanan",
+          "Bagi Rp32.000 dengan Rp11.000 per pesanan valid. Bulatkan ke atas."
+        ]
+      ],
+      "cta": "Hitung target gratis",
+      "action": "Buka alamat di bio. Masukkan kode video di bagian Kreator Indonesia.",
+      "caption": "Simulasi TikTok LIVE 30 menit dengan persiapan 25 menit. Nilai waktu Rp22.000 ditambah biaya Rp10.000. Dengan komisi Rp11.000 per pesanan valid, perlu 3 pesanan untuk mencapai target Rp32.000.\n\nHitung target gratis di Seller Tally. Alamatnya ada di bio. Masukkan kode L103 di bagian Kreator Indonesia.\n\n#TikTokAffiliateIndonesia #TikTokLive #AffiliatePemula"
+    },
+    "pin": {
+      "topic": "Shopee Affiliate",
+      "path": "/id/cara-live-di-shopee/",
+      "hook": "3 demo dalam 37 menit?",
+      "intro": "Contoh Shopee Live untuk cetakan es",
+      "result": "8 menit per demo",
+      "formula": "37 − 2 − 10 − 1 = 24 menit untuk demo",
+      "cta": "Susun jadwal gratis",
+      "campaign": "rundown",
+      "title": "Shopee Affiliate — 3 demo dalam 37 menit?",
+      "description": "Es batu ini mudah dilepas? Tekan bagian bawah cetakan di atas piring. Rekam dari samping. Untuk membandingkan 3 varian cetakan es, beri waktu 8 menit per demo dan 10 menit untuk pertanyaan. Sisakan 2 menit pembukaan dan 1 menit penutup. Susun jadwal gratis di Seller Tally.",
+      "alt": "3 demo dalam 37 menit? Pembukaan 2 menit · Demo 3 × 8 menit · Tanya jawab 10 menit · Penutup 1 menit. 8 menit per demo. 37 − 2 − 10 − 1 = 24 menit untuk demo.",
+      "steps": [
+        [
+          "Pembukaan",
+          "2 menit"
+        ],
+        [
+          "Demo",
+          "3 × 8 menit"
+        ],
+        [
+          "Tanya jawab",
+          "10 menit"
+        ],
+        [
+          "Penutup",
+          "1 menit"
+        ]
+      ]
+    }
+  },
+  "delivery": {
+    "tiktok": "submitting"
+  }
+}
