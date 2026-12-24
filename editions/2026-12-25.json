@@ -1,0 +1,66 @@
+{
+  "day": "2026-12-25",
+  "lesson": {
+    "video": {
+      "code": "D104",
+      "topic": "Shopee Affiliate",
+      "path": "/id/cara-membuat-video-shopee-affiliate/",
+      "hook": "Laptop 14 inci muat?",
+      "intro": "Contoh naskah Shopee Video 20 detik",
+      "steps": [
+        [
+          "0–3 detik",
+          "Mulai dari pertanyaan",
+          "Dekatkan produk ke kamera dan ajukan satu pertanyaan."
+        ],
+        [
+          "3–14 detik",
+          "Tunjukkan caranya",
+          "Masukkan laptop beserta charger lalu tutup ritsleting."
+        ],
+        [
+          "14–20 detik",
+          "Sebutkan ukuran laptop",
+          "Laporkan hasil yang terlihat. Cocokkan varian di tautan."
+        ]
+      ],
+      "cta": "Susun skrip gratis",
+      "action": "Buka alamat di bio. Masukkan kode video di bagian Kreator Indonesia.",
+      "caption": "Laptop 14 inci muat? Dekatkan produk ke kamera dan ajukan satu pertanyaan. Masukkan laptop beserta charger lalu tutup ritsleting. Sebutkan ukuran laptop lalu sebutkan varian yang kamu uji.\n\nSusun skrip gratis di Seller Tally. Alamatnya ada di bio. Masukkan kode D104 di bagian Kreator Indonesia.\n\n#ShopeeAffiliateIndonesia #ShopeeVideo #AffiliatePemula"
+    },
+    "pin": {
+      "topic": "TikTok Affiliate",
+      "path": "/id/cara-kerja-tiktok-affiliate/",
+      "hook": "9 order, berapa yang valid?",
+      "intro": "Simulasi komisi sebelum biaya",
+      "result": "Rp12.000 / 100 klik",
+      "formula": "Rp24.000 ÷ 200 klik × 100",
+      "cta": "Bandingkan komisi gratis",
+      "campaign": "valid",
+      "title": "TikTok Affiliate — 9 order, berapa yang valid?",
+      "description": "Contoh dari 200 klik dan 9 pesanan. Ada 2 tertunda dan 1 batal. Komisi simulasi 6 × Rp4.000 = Rp24.000 sebelum biaya, setara Rp12.000 per 100 klik. Bandingkan komisi gratis di Seller Tally.",
+      "alt": "9 order, berapa yang valid? Tertunda 2 · Batal 1 · Valid 6 · Komisi per order Rp4.000. Rp12.000 / 100 klik. Rp24.000 ÷ 200 klik × 100.",
+      "steps": [
+        [
+          "Tertunda",
+          "2"
+        ],
+        [
+          "Batal",
+          "1"
+        ],
+        [
+          "Valid",
+          "6"
+        ],
+        [
+          "Komisi per order",
+          "Rp4.000"
+        ]
+      ]
+    }
+  },
+  "delivery": {
+    "tiktok": "submitting"
+  }
+}
